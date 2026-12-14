@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>I Drama Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f3f5f9;color:#202938}
+header{background:#111827;color:white;padding:22px 20px}
+.brand{font-size:23px;font-weight:800;letter-spacing:1px}
+header p{color:#cbd5e1;margin:7px 0 0;font-size:14px}
+.container{max-width:1000px;margin:auto;padding:20px}
+.hero{background:linear-gradient(135deg,#252f50,#5544a4);color:white;padding:25px;border-radius:18px;margin-bottom:20px}
+.hero h1{margin:0 0 8px;font-size:25px}
+.hero p{margin:0;color:#e1e5ff;line-height:1.6}
+.panel{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #00000008}
+h2{font-size:19px;margin:0 0 17px}
+label{display:block;font-weight:650;font-size:14px;margin:14px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d5dbe5;border-radius:9px;font-size:15px;background:white;color:#202938}
+textarea{min-height:95px;resize:vertical;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:9px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.primary{background:#5948cf;color:white;width:100%;margin-top:18px}
+.secondary{background:#eef0ff;color:#5141b9}
+.dark{background:#202938;color:white}
+button:active{opacity:.8}
+.hint{font-size:12px;color:#788397;line-height:1.6}
+#results{display:none}
+.scene{border:1px solid #e0e4ec;border-radius:13px;margin:14px 0;padding:16px;background:#fff}
+.scene h3{margin:0 0 12px;color:#5141b9}
+.scene h4{font-size:14px;margin:14px 0 6px}
+.prompt{background:#f5f6fa;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7}
+.copy{margin-top:8px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-size:11px;background:#e9e7ff;color:#5141b9;padding:5px 9px;border-radius:20px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+.empty{text-align:center;color:#7b8495;padding:25px}
+footer{text-align:center;color:#9299a8;font-size:12px;padding:25px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.container{padding:13px}.hero{padding:20px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🎬 I DRAMA STUDIO</div>
+  <p>AI Drama Creator | ระบบสร้างบทละครและ Prompt วิดีโอ AI</p>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>สร้างละคร AI ในแบบของคุณ</h1>
+    <p>วางเรื่องราว กำหนดตัวละคร แบ่งฉาก และสร้าง Prompt สำหรับภาพและวิดีโอได้ในที่เดียว</p>
+  </section>
+
+  <section class="panel">
+    <h2>📝 1. ข้อมูลโปรเจกต์</h2>
+
+    <label>ชื่อโปรเจกต์</label>
+    <input id="projectName" placeholder="เช่น บักเซียงกับอีหวึ่ง">
+
+    <label>แนวละคร</label>
+    <select id="genre">
+      <option>ตลกชนบทอีสาน</option>
+      <option>ดราม่าครอบครัว</option>
+      <option>เรื่องผีสยองขวัญ</option>
+      <option>ความรักโรแมนติก</option>
+      <option>ย้อนยุค</option>
+      <option>ผจญภัย</option>
+      <option>กำหนดเอง</option>
+    </select>
+
+    <div class="grid">
+      <div>
+        <label>จำนวนฉาก</label>
+        <select id="sceneCount">
+          <option value="4">4 ฉาก</option>
+          <option value="6" selected>6 ฉาก</option>
+          <option value="8">8 ฉาก</option>
+          <option value="10">10 ฉาก</option>
+          <option value="12">12 ฉาก</option>
+          <option value="15">15 ฉาก</option>
+        </select>
+      </div>
+      <div>
+        <label>ความยาวต่อฉาก</label>
+        <select id="duration">
+          <option value="10" selected>10 วินาที</option>
+          <option value="15">15 วินาที</option>
+          <option value="20">20 วินาที</option>
+          <option value="30">30 วินาที</option>
+        </select>
+      </div>
+    </div>
+
+    <label>รูปแบบภาพ</label>
+    <select id="visual">
+      <option>3D สมจริง ไม่ใช่การ์ตูน</option>
+      <option>ภาพยนตร์สมจริง</option>
+      <option>3D Animation</option>
+      <option>ภาพถ่ายสมจริง</option>
+    </select>
+
+    <label>ภาษาบทพูด</label>
+    <select id="language">
+      <option>ภาษาอีสานเท่านั้น</option>
+      <option>ภาษาไทยกลาง</option>
+      <option>ภาษาไทยและภาษาอีสาน</option>
+      <option>ไม่มีบทพูด เน้นเสียงบรรยาย</option>
+    </select>
+  </section>
+
+  <section class="panel">
+    <h2>👥 2. ตัวละคร</h2>
+    <label>ตัวละครหลัก</label>
+    <textarea id="characters" placeholder="เช่น บักเซียง: ลิงตัวผู้ กวนประสาท ใส่เสื้อยืดและกางเกงยีนส์ขาสั้น&#10;อีหวึ่ง: ลิงตัวเมีย ปากจัด ชอบจ่ม ใส่เสื้อยืดและกางเกงยีนส์ขาสั้น"></textarea>
+    <p class="hint">ใส่รายละเอียดตัวละครให้ชัดเจน เพื่อใช้เป็นข้อมูลรักษาความต่อเนื่องของแต่ละฉาก</p>
+
+    <label>สถานที่และบรรยากาศ</label>
+    <input id="setting" placeholder="เช่น บ้านไม้ชนบทอีสาน ลานหน้าบ้าน">
+
+    <label>สไตล์การแสดงและเสียง</label>
+    <textarea id="continuity" placeholder="เช่น รักษาหน้าตาและเสียงตัวละครให้เหมือนเดิมทุกฉาก แยกเสียงผู้พูดให้ถูกต้อง"></textarea>
+  </section>
+
+  <section class="panel">
+    <h2>📖 3. เนื้อเรื่อง</h2>
+    <label>แนวคิดหรือเรื่องย่อที่ต้องการ</label>
+    <textarea id="story" style="min-height:140px" placeholder="เล่าเรื่องที่ต้องการสร้าง เช่น บักเซียงแอบทำอาหารให้อีหวึ่งกิน แต่เกิดเหตุการณ์ไม่คาดคิดขึ้น..."></textarea>
+
+    <label>จุดจบของเรื่อง</label>
+    <select id="ending">
+      <option>หักมุมตลก</option>
+      <option>จบแบบสะใจ</option>
+      <option>จบแบบซึ้งกินใจ</option>
+      <option>จบแบบทิ้งปมให้ติดตามตอนต่อไป</option>
+      <option>จบแบบหลอน</option>
+    </select>
+
+    <button class="primary" onclick="generate()">✨ สร้างบทละครและ Prompt</button>
+    <p class="hint">ระบบจะนำข้อมูลที่กรอกมาจัดทำร่างฉากและ Prompt เบื้องต้น</p>
+  </section>
+
+  <section class="panel" id="results">
+    <div class="topline">
+      <h2>🎥 ผลงานของคุณ</h2>
+      <span class="tag">PROJECT</span>
+    </div>
+    <div id="output"></div>
+    <div class="actions">
+      <button class="secondary" onclick="copyAll()">คัดลอกทั้งหมด</button>
+      <button class="dark" onclick="saveProject()">บันทึกโปรเจกต์</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>📂 โปรเจกต์ที่บันทึกไว้</h2>
+    <div id="savedProjects" class="empty">ยังไม่มีโปรเจกต์ที่บันทึกไว้</div>
+  </section>
+</main>
+
+<footer>I DRAMA STUDIO © 2026 | AI Drama Creation Workspace</footer>
+
+<script>
+let currentText = "";
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function generate(){
+  const name = document.getElementById("projectName").value.trim();
+  const genre = document.getElementById("genre").value;
+  const count = Number(document.getElementById("sceneCount").value);
+  const duration = document.getElementById("duration").value;
+  const visual = document.getElementById("visual").value;
+  const language = document.getElementById("language").value;
+  const characters = document.getElementById("characters").value.trim();
+  const setting = document.getElementById("setting").value.trim();
+  const continuity = document.getElementById("continuity").value.trim();
+  const story = document.getElementById("story").value.trim();
+  const ending = document.getElementById("ending").value;
+
+  if(!story){
+    alert("กรุณาใส่แนวคิดหรือเนื้อเรื่องก่อนครับ");
+    return;
+  }
+
+  const beats = [
+    "เปิดเรื่อง แนะนำสถานการณ์และตัวละครให้ผู้ชมเข้าใจ",
+    "เกิดเหตุการณ์สำคัญที่ทำให้เรื่องราวเริ่มวุ่นวาย",
+    "ตัวละครเผชิญปัญหาและเริ่มโต้ตอบกัน",
+    "สถานการณ์พลิกผัน เกิดเหตุการณ์ที่ไม่มีใครคาดคิด",
+    "ความขัดแย้งถึงจุดสำคัญ ตัวละครต้องตัดสินใจ",
+    "คลี่คลายเรื่องราวและนำไปสู่จุดจบที่ต้องการ"
+  ];
+
+  const output = document.getElementById("output");
+  output.innerHTML = "";
+  let all = `ชื่อเรื่อง: ${name || "ละคร AI"}\nแนว: ${genre}\nเรื่องย่อ: ${story}\n\n`;
+
+  for(let i=0;i<count;i++){
+    let beat = beats[Math.min(i,5)];
+    if(i===count-1) beat = "ฉากสุดท้าย: "+ending;
+
+    const imagePrompt =
+`สร้างภาพฉากละคร ${genre}
+รูปแบบภาพ: ${visual}
+สถานที่: ${setting || "สถานที่ตามเนื้อเรื่อง"}
+ตัวละครอ้างอิง: ${characters || "ตัวละครตามเรื่อง"}
+เหตุการณ์หลัก: ${story}
+หน้าที่ของฉาก: ${beat}
+ภาพต้องมีความต่อเนื่องกับฉากก่อนหน้า
+รักษาหน้าตา รูปร่าง เสื้อผ้า และรายละเอียดตัวละครให้เหมือนภาพอ้างอิง
+องค์ประกอบภาพสมจริง แสงและเงาเป็นธรรมชาติ
+ห้ามเปลี่ยนตัวละครหรือเพิ่มตัวละครที่ไม่ได้ระบุ`;
+
+    const videoPrompt =
+`สร้างวิดีโอละครฉากที่ ${i+1} ความยาว ${duration} วินาที
+แนวเรื่อง: ${genre}
+รูปแบบ: ${visual}
+สถานที่: ${setting || "ตามเนื้อเรื่อง"}
+เหตุการณ์: ${beat}
+เนื้อเรื่องหลัก: ${story}
+ตัวละคร: ${characters || "ใช้ตัวละครตามภาพอ้างอิง"}
+ความต่อเนื่อง: ${continuity || "รักษารูปร่าง หน้าตา และเครื่องแต่งกายให้เหมือนภาพอ้างอิงทุกประการ"}
+บทพูด: ใช้${language}เท่านั้น
+ให้ตัวละครที่ระบุชื่อเป็นผู้พูดบทของตนเองเท่านั้น ห้ามสลับผู้พูด
+การแสดงเป็นธรรมชาติ สีหน้าและท่าทางสัมพันธ์กับบทพูด
+กล้องจับภาพตัวละครที่กำลังพูดอย่างถูกต้อง
+การเคลื่อนไหวต่อเนื่องเป็นธรรมชาติ ไม่ตัดข้ามเหตุการณ์
+ห้ามมีคำบรรยายหรือข้อความบนจอ`;
+
+    const section = document.createElement("div");
+    section.className = "scene";
+    section.innerHTML = `
+      <div class="topline">
+        <h3>ฉากที่ ${i+1}</h3>
+        <span class="tag">${duration} วินาที</span>
+      </div>
+      <p><b>เนื้อหาฉาก:</b> ${escapeHTML(beat)}</p>
+      <h4>🖼️ Image Prompt</h4>
+      <div class="prompt">${escapeHTML(imagePrompt)}</div>
+      <button class="secondary copy" data-copy="image">คัดลอก Image Prompt</button>
+      <h4>🎬 Video Prompt สำหรับ Flow</h4>
+      <div class="prompt">${escapeHTML(videoPrompt)}</div>
+      <button class="secondary copy" data-copy="video">คัดลอก Video Prompt</button>
+    `;
+
+    section.querySelector('[data-copy="image"]').onclick=()=>copyText(imagePrompt);
+    section.querySelector('[data-copy="video"]').onclick=()=>copyText(videoPrompt);
+
+    output.appendChild(section);
+
+    all += `\n========== ฉากที่ ${i+1} ==========\n${beat}\n\nIMAGE PROMPT:\n${imagePrompt}\n\nVIDEO PROMPT:\n${videoPrompt}\n\n`;
+  }
+
+  currentText = all;
+  const result = document.getElementById("results");
+  result.style.display = "block";
+  result.scrollIntoView({behavior:"smooth"});
+}
+
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    alert("คัดลอกเรียบร้อยแล้ว");
+  }catch(e){
+    window.prompt("คัดลอกข้อความนี้",text);
+  }
+}
+
+function copyAll(){
+  if(currentText) copyText(currentText);
+}
+
+function saveProject(){
+  if(!currentText){
+    alert("กรุณาสร้างผลงานก่อน");
+    return;
+  }
+  let projects = JSON.parse(localStorage.getItem("idrama_projects") || "[]");
+  projects.unshift({
+    name:document.getElementById("projectName").value || "ละครไม่มีชื่อ",
+    content:currentText,
+    date:new Date().toLocaleString("th-TH")
+  });
+  localStorage.setItem("idrama_projects",JSON.stringify(projects.slice(0,30)));
+  showProjects();
+  alert("บันทึกโปรเจกต์แล้ว");
+}
+
+function showProjects(){
+  const projects = JSON.parse(localStorage.getItem("idrama_projects") || "[]");
+  const box = document.getElementById("savedProjects");
+  if(!projects.length){
+    box.textContent="ยังไม่มีโปรเจกต์ที่บันทึกไว้";
+    box.className="empty";
+    return;
+  }
+  box.className="";
+  box.innerHTML="";
+  projects.forEach((p,i)=>{
+    const item=document.createElement("div");
+    item.className="scene";
+    const title=document.createElement("b");
+    title.textContent=p.name;
+    const date=document.createElement("p");
+    date.className="hint";
+    date.textContent=p.date;
+    const open=document.createElement("button");
+    open.className="secondary";
+    open.textContent="ดู / คัดลอกผลงาน";
+    open.onclick=()=>copyText(p.content);
+    const del=document.createElement("button");
+    del.className="secondary";
+    del.style.marginLeft="8px";
+    del.textContent="ลบ";
+    del.onclick=()=>{
+      if(confirm("ต้องการลบโปรเจกต์นี้หรือไม่?")){
+        projects.splice(i,1);
+        localStorage.setItem("idrama_projects",JSON.stringify(projects));
+        showProjects();
+      }
+    };
+    item.append(title,date,open,del);
+    box.appendChild(item);
+  });
+}
+
+showProjects();
+</script>
+</body>
+</html>
